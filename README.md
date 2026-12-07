@@ -128,6 +128,10 @@ GHCR. `deploy/` holds the compose file and Caddy block I use to host it.
 
 No licence file yet, all rights reserved.
 
+## Deploy
+
+Port on Jinx: 4401 (shaam.futile.studio). Check or pick ports with FRC/port.sh; the full table is in FRC/DEPLOY.md.
+
 ---
 
 <p align="center">
