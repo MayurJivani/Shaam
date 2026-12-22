@@ -1,6 +1,6 @@
 #!/bin/sh
 # Box side of Reverie on Jinx: Postgres role and database, the env file and the data dir.
-# Shaam's Caddy block routes shaam.futile.studio/reverie to it; the app runs under Coolify
+# Club's Caddy block routes club.futile.studio/reverie to it; the app runs under Coolify
 # (deploy/compose.yaml, image from GHCR). Private deck images go in
 # /var/lib/private/reverie/private-cards and never in git. Re-runnable: secrets are never replaced.
 set -eu
