@@ -1,0 +1,29 @@
+# Coolify on Jinx (FRC/DEPLOY.md). Served by Shaam's Caddy block at shaam.futile.studio/reverie.
+# Host network: listens on 4541 and reaches the box's native Postgres on loopback; DATABASE_URL lives
+# in /etc/apps/reverie.env (deploy/deploy.sh). /var/lib/private/reverie holds uploads and private-cards/.
+services:
+  reverie:
+    image: ghcr.io/mayurjivani/reverie:latest
+    pull_policy: always
+    network_mode: host
+    restart: unless-stopped
+    user: "1000:1000"
+    env_file:
+      - path: /etc/apps/reverie.env
+        required: true
+    environment:
+      NODE_ENV: "production"
+      PORT: "4541"
+      HOST: "127.0.0.1"
+      DATA_DIR: "/data"
+      BASE_PATH: "/reverie"
+      PUBLIC_URL: "https://shaam.futile.studio"
+    volumes:
+      - /var/lib/private/reverie:/data
+    stop_grace_period: 15s
+    mem_limit: 512m
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]

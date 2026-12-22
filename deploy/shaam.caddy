@@ -1,7 +1,15 @@
 http://shaam.futile.studio {
 	import common
+	# Reverie runs as its own container (reverie/deploy/compose.yaml) under /reverie.
+	handle /reverie* {
+		reverse_proxy 127.0.0.1:4541 {
+			flush_interval -1
+		}
+	}
 	# The TV and every phone share one WebSocket; buffered, a reveal reaches screens at different times.
-	reverse_proxy 127.0.0.1:4401 {
-		flush_interval -1
+	handle {
+		reverse_proxy 127.0.0.1:4401 {
+			flush_interval -1
+		}
 	}
 }

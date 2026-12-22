@@ -1,0 +1,34 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: reverie
+      POSTGRES_USER: reverie
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-reverie}
+    volumes:
+      - db:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reverie -d reverie"]
+      interval: 5s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://reverie:${POSTGRES_PASSWORD:-reverie}@db:5432/reverie
+      PUBLIC_URL: ${PUBLIC_URL:-}
+      PORT: 4461
+    ports:
+      - "${PORT:-4461}:4461"
+    volumes:
+      # uploads, and private-cards/ for images you supply yourself
+      - ./data:/data
+
+volumes:
+  db:

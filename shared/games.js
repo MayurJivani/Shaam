@@ -9,6 +9,7 @@
  *          party TV and {name} the player's party name, so nobody types either twice.
  */
 export const GAMES = [
+  { slug: "reverie", name: "Reverie", url: "/reverie/create", join: "/reverie/join/{code}?name={name}", players: "3 to 70", blurb: "One picture, one mysterious clue. Fool some of the room, never all of it." },
   { slug: "undercover", name: "Undercover", url: "/undercover", players: "3 to 20", blurb: "Everyone has the same word. Almost. One phone, passed round. Find the Undercovers and Mr White." },
   { slug: "noggin", name: "Noggin", url: "https://noggin.futile.studio/host", join: "https://noggin.futile.studio/play?code={code}&name={name}", players: "2 to 12", blurb: "A quiz-board game show. Buzz from your phone." },
   { slug: "chorusify", name: "Chorusify", url: "https://chorusify.com/multiplayer", join: "https://chorusify.com/room/{code}?name={name}", players: "2 to 8", blurb: "Name the song from the first second of it." },

@@ -1,0 +1,110 @@
+@import 'tailwindcss';
+@import '@fontsource/bangers';
+@import '@fontsource/lilita-one';
+@import '@fontsource/comic-neue/400.css';
+@import '@fontsource/comic-neue/700.css';
+
+@theme {
+  --color-cream: #FFF4D6;
+  --color-paper: #FFFAEB;
+  --color-ink: #171717;
+  --color-yellow: #FFD43B;
+  --color-red: #F04444;
+  --color-blue: #3685FF;
+  --color-violet: #A45CFF;
+  --color-pink: #FF80B5;
+  --color-mint: #64D8A0;
+  --color-ink-soft: #4a4038;
+  --font-display: 'Bangers', 'Lilita One', cursive;
+  --font-chunky: 'Lilita One', 'Bangers', cursive;
+  --font-body: 'Comic Neue', 'Trebuchet MS', sans-serif;
+}
+
+:root {
+  color: var(--color-ink);
+  background: var(--color-cream);
+  font-family: var(--font-body);
+  font-weight: 700;
+  -webkit-tap-highlight-color: transparent;
+  accent-color: var(--color-red);
+  caret-color: var(--color-red);
+  scrollbar-color: var(--color-ink) var(--color-cream);
+}
+body { margin: 0; min-height: 100dvh; overflow-x: hidden; }
+::selection { background: var(--color-yellow); color: var(--color-ink); }
+:focus-visible { outline: 4px solid var(--color-blue); outline-offset: 3px; }
+img { -webkit-user-drag: none; }
+
+/* paper grain over everything; never intercepts input */
+body::after {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 100; opacity: .22; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.display { font-family: var(--font-display); letter-spacing: .02em; line-height: .92; font-weight: 400; }
+.chunky { font-family: var(--font-chunky); font-weight: 400; letter-spacing: .01em; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* halftone fields: a dot screen in ink over any colour */
+.halftone { background-image: radial-gradient(rgb(23 23 23 / .2) 1.6px, transparent 1.9px); background-size: 11px 11px; }
+.halftone-lg { background-image: radial-gradient(rgb(23 23 23 / .16) 3px, transparent 3.4px); background-size: 20px 20px; }
+.halftone-fade { -webkit-mask-image: linear-gradient(135deg, #000 0%, transparent 70%); mask-image: linear-gradient(135deg, #000 0%, transparent 70%); }
+
+.ink { border: 3px solid var(--color-ink); }
+.ink-4 { border: 4px solid var(--color-ink); }
+.shadow-ink { box-shadow: 6px 6px 0 var(--color-ink); }
+.shadow-ink-sm { box-shadow: 3px 3px 0 var(--color-ink); }
+.shadow-ink-lg { box-shadow: 10px 10px 0 var(--color-ink); }
+/* hand-cut panel edges */
+.wobbly { border-radius: 14px 4px 12px 3px / 3px 12px 4px 14px; }
+.wobbly-2 { border-radius: 4px 16px 3px 12px / 12px 3px 16px 4px; }
+
+.btn {
+  --bg: var(--color-yellow);
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 3rem; padding: .55rem 1.4rem;
+  font-family: var(--font-chunky); font-size: 1.15rem; letter-spacing: .02em; text-transform: uppercase; color: var(--color-ink);
+  background: var(--bg); border: 3px solid var(--color-ink); border-radius: 10px 3px 12px 4px / 4px 12px 3px 10px;
+  box-shadow: 5px 5px 0 var(--color-ink); cursor: pointer; user-select: none; touch-action: manipulation;
+  transition: transform .12s cubic-bezier(.2, .9, .3, 1.4), box-shadow .12s, filter .12s;
+}
+.btn:hover:not(:disabled) { transform: translate(-2px, -2px) rotate(-.6deg); box-shadow: 7px 7px 0 var(--color-ink); }
+.btn:active:not(:disabled) { transform: translate(4px, 4px); box-shadow: 1px 1px 0 var(--color-ink); transition-duration: .04s; }
+.btn:disabled { cursor: not-allowed; filter: grayscale(.85) opacity(.55); box-shadow: 2px 2px 0 var(--color-ink); }
+.btn-red { --bg: var(--color-red); color: #fff; text-shadow: 2px 2px 0 var(--color-ink); }
+.btn-blue { --bg: var(--color-blue); color: #fff; text-shadow: 2px 2px 0 var(--color-ink); }
+.btn-mint { --bg: var(--color-mint); }
+.btn-pink { --bg: var(--color-pink); }
+.btn-violet { --bg: var(--color-violet); color: #fff; text-shadow: 2px 2px 0 var(--color-ink); }
+.btn-paper { --bg: var(--color-paper); }
+.btn-ink { --bg: var(--color-ink); color: var(--color-yellow); box-shadow: 5px 5px 0 var(--color-red); }
+.btn-ink:hover:not(:disabled) { box-shadow: 7px 7px 0 var(--color-red); }
+.btn-sm { min-height: 2.4rem; padding: .3rem .9rem; font-size: .95rem; box-shadow: 3px 3px 0 var(--color-ink); }
+.btn-sm:hover:not(:disabled) { box-shadow: 4px 4px 0 var(--color-ink); }
+.btn-xl { min-height: 4.2rem; padding: .7rem 2.2rem; font-size: 1.7rem; box-shadow: 7px 7px 0 var(--color-ink); }
+
+.field {
+  width: 100%; min-height: 3.2rem; padding: .6rem .9rem; font: inherit; font-size: 1.15rem; color: var(--color-ink);
+  background: var(--color-paper); border: 3px solid var(--color-ink); border-radius: 6px 2px 7px 3px; box-shadow: inset 3px 3px 0 rgb(23 23 23 / .1);
+}
+.field::placeholder { color: #7a6c5c; }
+.field:focus { outline: none; box-shadow: inset 3px 3px 0 rgb(23 23 23 / .1), 0 0 0 4px var(--color-blue); }
+
+/* card selection: marching ink dashes */
+@keyframes march { to { stroke-dashoffset: -24; } }
+.march { stroke-dasharray: 12 12; animation: march .6s linear infinite; }
+@keyframes wiggle { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+.wiggle { animation: wiggle 2.4s ease-in-out infinite; }
+@keyframes drift { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-12px) rotate(calc(var(--r, 0deg) + 2deg)); } }
+.drift { animation: drift 6s ease-in-out infinite; }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin-slow 60s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .march, .wiggle, .drift, .spin-slow { animation: none; }
+  .btn { transition: none; }
+}
+
+.scroll-x { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.scroll-x::-webkit-scrollbar { display: none; }
+.snap { scroll-snap-align: center; }
